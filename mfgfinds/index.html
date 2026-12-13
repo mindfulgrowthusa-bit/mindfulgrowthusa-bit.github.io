@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MFG Finds USA | Discover Smarter Tech</title>
+  <meta name="description" content="Discover tech gadgets, smartphone accessories, smart home products and practical buying guides with MFG Finds USA.">
+  <meta name="theme-color" content="#080808">
+
+  <style>
+    :root {
+      --bg: #080808;
+      --panel: #141414;
+      --white: #ffffff;
+      --muted: #a5a5a5;
+      --line: #292929;
+      --silver: #d8d8d8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8,8,8,.94);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    .logo span { color: #aaa; }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    .nav-links a:hover { color: #999; }
+
+    .hero {
+      padding: 100px 0 90px;
+      background:
+        radial-gradient(ellipse at 80% 20%, #333 0%, transparent 40%),
+        linear-gradient(135deg, #111, #080808 65%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: #bcbcbc;
+      letter-spacing: 3px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 20px 0;
+      font-size: clamp(42px, 8vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -3px;
+    }
+
+    h1 span {
+      color: #aaa;
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: var(--muted);
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 13px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 21px;
+      min-height: 46px;
+      border: 1px solid #fff;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn.primary {
+      color: #080808;
+      background: #fff;
+    }
+
+    .btn:hover {
+      background: #bbb;
+      color: #080808;
+    }
+
+    section { padding: 75px 0; }
+
+    .section-head { margin-bottom: 30px; }
+
+    .section-head h2 {
+      font-size: clamp(27px, 5vw, 38px);
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .category, .product, .guide {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 25px;
+      transition: .25s;
+    }
+
+    .category:hover, .product:hover, .guide:hover {
+      border-color: #888;
+      transform: translateY(-4px);
+    }
+
+    .category .symbol {
+      font-size: 30px;
+      margin-bottom: 20px;
+      color: var(--silver);
+    }
+
+    .category h3, .product h3, .guide h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .category p, .product p, .guide p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-visual {
+      height: 145px;
+      margin: -25px -25px 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #333, #101010);
+      border-bottom: 1px solid var(--line);
+      font-size: 58px;
+      color: #ddd;
+    }
+
+    .small-link {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 12px;
+      font-weight: bold;
+      border-bottom: 1px solid #aaa;
+      padding-bottom: 4px;
+    }
+
+    .feature {
+      background: #111;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .feature-list h3 { margin-bottom: 8px; }
+
+    .feature-list p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .disclosure {
+      color: #999;
+      font-size: 12px;
+      margin-top: 25px;
+      max-width: 800px;
+    }
+
+    footer {
+      padding: 40px 0 25px;
+      border-top: 1px solid var(--line);
+      background: #050505;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    footer p {
+      color: #999;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #ccc;
+    }
+
+    .copyright {
+      border-top: 1px solid var(--line);
+      margin-top: 28px;
+      padding-top: 18px;
+    }
+
+    @media (max-width: 700px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links { gap: 14px; }
+
+      .hero { padding: 70px 0; }
+
+      h1 { letter-spacing: -2px; }
+
+      .grid, .feature-list {
+        grid-template-columns: 1fr;
+      }
+
+      section { padding: 55px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">MFG <span>FINDS USA</span></a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#trending">Tech Finds</a>
+      <a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="eyebrow">Technology • Gadgets • Smart Living</div>
+
+      <h1>Discover Smarter Tech.<br><span>Shop Better.</span></h1>
+
+      <p>
+        Explore technology finds, smartphone accessories and smart
+        home essentials. Make informed buying decisions with practical
+        guides from MFG Finds USA.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="#categories">EXPLORE CATEGORIES</a>
+        <a class="btn" href="#guides">READ BUYING GUIDES</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Explore our collection</div>
+        <h2>Shop by Category</h2>
+        <p>Explore popular technology categories.</p>
+      </div>
+
+      <div class="grid">
+        <a class="category" href="https://www.amazon.com/s?k=smartphone+accessories&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">01</div>
+          <h3>Phone Accessories</h3>
+          <p>Useful accessories for everyday smartphone use.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+
+        <a class="category" href="https://www.amazon.com/s?k=chargers+and+cables&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">02</div>
+          <h3>Chargers & Cables</h3>
+          <p>Charging essentials and cable solutions.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+
+        <a class="category" href="https://www.amazon.com/s?k=wireless+earbuds&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">03</div>
+          <h3>Wireless Audio</h3>
+          <p>Explore earbuds and wireless audio gadgets.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+
+        <a class="category" href="https://www.amazon.com/s?k=power+banks&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">04</div>
+          <h3>Power Banks</h3>
+          <p>Portable power for life on the move.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+
+        <a class="category" href="https://www.amazon.com/s?k=smart+home+devices&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">05</div>
+          <h3>Smart Home</h3>
+          <p>Explore connected home technology.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+
+        <a class="category" href="https://www.amazon.com/s?k=smart+watches&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">
+          <div class="symbol">06</div>
+          <h3>Wearables</h3>
+          <p>Smart watches and wearable technology.</p>
+          <span class="small-link">EXPLORE FINDS →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="trending" class="feature">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Discover more</div>
+        <h2>Trending Tech Finds</h2>
+        <p>Browse popular product searches and discover current options.</p>
+      </div>
+
+      <div class="grid">
+        <article class="product">
+          <div class="product-visual">⌁</div>
+          <h3>Wireless Earbuds</h3>
+          <p>Explore wireless audio options for work, travel and everyday listening.</p>
+          <a class="small-link" href="https://www.amazon.com/s?k=wireless+earbuds&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">CHECK OPTIONS →</a>
+        </article>
+
+        <article class="product">
+          <div class="product-visual">▱</div>
+          <h3>Fast Charging</h3>
+          <p>Compare charging accessories for compatible devices.</p>
+          <a class="small-link" href="https://www.amazon.com/s?k=usb+c+fast+charger&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">CHECK OPTIONS →</a>
+        </article>
+
+        <article class="product">
+          <div class="product-visual">◉</div>
+          <h3>Smart Watches</h3>
+          <p>Explore wearable devices and their available features.</p>
+          <a class="small-link" href="https://www.amazon.com/s?k=smart+watches&tag=mfgfindsusa-20" target="_blank" rel="sponsored noopener">CHECK OPTIONS →</a>
+        </article>
+      </div>
+
+      <p class="disclosure">
+        Product links may lead to Amazon search results. Product prices,
+        availability and specifications can change. Check the retailer's
+        listing before purchasing.
+      </p>
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Make informed decisions</div>
+        <h2>Buying Guides</h2>
+        <p>Practical topics to help you research before buying.</p>
+      </div>
+
+      <div class="grid">
+        <article class="guide">
+          <h3>How to Choose Wireless Earbuds</h3>
+          <p>Understand battery life, fit, sound quality and connectivity.</p>
+          <span class="small-link">GUIDE COMING SOON</span>
+        </article>
+
+        <article class="guide">
+          <h3>Choosing the Right Power Bank</h3>
+          <p>Learn about capacity, charging speed and device compatibility.</p>
+          <span class="small-link">GUIDE COMING SOON</span>
+        </article>
+
+        <article class="guide">
+          <h3>Smart Home Buying Basics</h3>
+          <p>Explore compatibility, connectivity and useful features.</p>
+          <span class="small-link">GUIDE COMING SOON</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="container">
+      <div class="eyebrow">The MFG approach</div>
+      <h2>Technology Choices, Made Clear.</h2>
+
+      <div class="feature-list">
+        <div>
+          <h3>Useful Research</h3>
+          <p>Focus on practical information that helps readers compare options.</p>
+        </div>
+        <div>
+          <h3>Clear Information</h3>
+          <p>Understand features and compatibility before making a purchase.</p>
+        </div>
+        <div>
+          <h3>Smarter Shopping</h3>
+          <p>Use product research and buying guides to make informed decisions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <a class="logo" href="#home">MFG <span>FINDS USA</span></a>
+        <p>Discover Smarter Tech. Shop Better.</p>
+        <p>Contact: mindfulgrowthusa@gmail.com</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="mailto:mindfulgrowthusa@gmail.com">Contact Us</a>
+        <a href="#affiliate">Affiliate Disclosure</a>
+      </nav>
+    </div>
+
+    <p id="affiliate" class="disclosure">
+      Affiliate Disclosure: As an Amazon Associate I earn from qualifying
+      purchases. This website may earn commissions from eligible purchases
+      made through affiliate links, at no additional cost to you.
+    </p>
+
+    <p class="copyright">
+      © 2026 MFG Finds USA. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
